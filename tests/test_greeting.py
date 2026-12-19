@@ -5,7 +5,7 @@ from greeting import greet, route
 
 class GreetTest(unittest.TestCase):
     def test_greets_by_name(self):
-        self.assertEqual(greet("Ada"), "Hello, Ada!")
+        self.assertEqual(greet("Ada"), "Hi, Ada!")  # wrong on purpose: this branch shows a failing build
 
     def test_greets_the_world_without_a_name(self):
         self.assertEqual(greet(), "Hello, world!")
