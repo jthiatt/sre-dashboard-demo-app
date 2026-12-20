@@ -4,6 +4,25 @@ A tiny web app to try **New workload → Git repo** in
 [k8s-sre-dashboard](https://github.com/jthiatt/k8s-sre-dashboard). `GET /` says hello (`/?name=you`),
 `GET /healthz` says ok, on port 8080.
 
+`GET /order` stands in for real work, for trying the dashboard's SLOs: `?fail=1` makes it fail with a 500, and
+`?ms=300` makes it take 300 ms (at most 5 s).
+
+## Traces for Splunk APM
+
+Set `OTEL_EXPORTER_OTLP_ENDPOINT` and the app sends one server span per request (not `/healthz`), which Splunk APM
+turns into the service's request, error and latency metrics. The rest is OpenTelemetry's usual environment:
+
+```yaml
+env:
+  - name: NODE_IP
+    valueFrom: {fieldRef: {fieldPath: status.hostIP}}
+  - {name: OTEL_EXPORTER_OTLP_ENDPOINT, value: "http://$(NODE_IP):4318"}  # the Splunk OTel Collector agent on the node
+  - {name: OTEL_SERVICE_NAME, value: demo-app}
+  - {name: OTEL_RESOURCE_ATTRIBUTES, value: deployment.environment=lab}
+```
+
+Without the endpoint the app runs as before, and the tests don't need the OpenTelemetry packages.
+
 ## What makes a repo deployable from the dashboard
 
 1. A `Dockerfile` (or `Containerfile`) at the root.

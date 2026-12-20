@@ -1,0 +1,3 @@
+# Only for traces (telemetry.py); the app and its tests run without them.
+opentelemetry-sdk==1.46.2
+opentelemetry-exporter-otlp-proto-http==1.46.2
